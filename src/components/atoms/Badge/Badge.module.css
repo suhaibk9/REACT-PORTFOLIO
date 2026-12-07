@@ -26,9 +26,10 @@
 }
 
 .status {
-    background: rgba(74, 222, 128, 0.1);
-    border: 1px solid rgba(74, 222, 128, 0.3);
-    color: #4ade80;
+    background: var(--status-bg);
+    border: 1px solid var(--status-border);
+    color: var(--status-color);
+    font-weight: 600;
 }
 
 .accent {
@@ -43,7 +44,7 @@
 .pulse {
     width: 8px;
     height: 8px;
-    background: #4ade80;
+    background: var(--status-dot);
     border-radius: 50%;
     animation: pulse 2s ease-in-out infinite;
 }

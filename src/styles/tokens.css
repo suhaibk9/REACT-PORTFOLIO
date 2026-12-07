@@ -34,6 +34,13 @@
 
     /* Mouse Glow Color - Dark Theme */
     --mouse-glow-color: rgba(102, 126, 234, 0.35);
+
+    /* Status & Semantic Colors - Dark Theme */
+    --status-bg: rgba(74, 222, 128, 0.1);
+    --status-border: rgba(74, 222, 128, 0.3);
+    --status-color: #4ade80;
+    --status-dot: #4ade80;
+    --error-color: #f87171;
 }
 
 /* Light Theme Override */
@@ -48,4 +55,11 @@
 
     /* Mouse Glow Color - Light Theme */
     --mouse-glow-color: rgba(102, 126, 234, 0.22);
+
+    /* Status & Semantic Colors - Light Theme */
+    --status-bg: rgba(21, 128, 61, 0.1);
+    --status-border: rgba(21, 128, 61, 0.28);
+    --status-color: #15803d;
+    --status-dot: #16a34a;
+    --error-color: #dc2626;
 }

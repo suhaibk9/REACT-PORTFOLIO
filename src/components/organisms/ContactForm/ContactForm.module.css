@@ -19,7 +19,7 @@
     gap: 0.5rem;
     background: rgba(239, 68, 68, 0.1);
     border: 1px solid rgba(239, 68, 68, 0.3);
-    color: #f87171;
+    color: var(--error-color);
     padding: 1rem;
     border-radius: 12px;
     font-size: 0.9rem;
