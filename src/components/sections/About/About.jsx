@@ -3,7 +3,7 @@ import styles from './About.module.css'
 
 const skillsData = [
     {
-        icon: '⚡',
+        id: 'frontend',
         title: 'Frontend & State',
         skills: [
             'React.js',
@@ -20,17 +20,17 @@ const skillsData = [
         ],
     },
     {
-        icon: '⚙️',
+        id: 'backend',
         title: 'Backend & Databases',
         skills: ['Node.js', 'Fastify', 'REST API', 'GraphQL', 'MongoDB', 'MySQL', 'Redis'],
     },
     {
-        icon: '🧪',
+        id: 'testing',
         title: 'Testing & Cloud',
         skills: ['Jest', 'Vitest', 'Playwright', 'Azure Blob Storage'],
     },
     {
-        icon: '🛠️',
+        id: 'tools',
         title: 'Tools & Architecture',
         skills: ['Git', 'GitHub Actions', 'Docker', 'Zod', 'RabbitMQ', 'Turborepo', 'Sentry'],
     },
@@ -71,19 +71,25 @@ const About = () => {
                         </p>
                     </div>
 
-                    <div className={`${styles.skills} fade-in`}>
-                        {skillsData.map((category, index) => (
-                            <div className={styles.category} key={index}>
-                                <h4 className={styles.categoryTitle}>
-                                    <span>{category.icon}</span> {category.title}
-                                </h4>
-                                <div className={styles.skillsList}>
-                                    {category.skills.map((skill, skillIndex) => (
-                                        <Tag key={skillIndex} variant="skill">{skill}</Tag>
-                                    ))}
+                    <div className={`${styles.stackCard} fade-in`}>
+                        <div className={styles.stackHeader}>
+                            <h3 className={styles.stackTitle}>Tech Stack</h3>
+                        </div>
+
+                        <div className={styles.groups}>
+                            {skillsData.map((category) => (
+                                <div className={styles.group} key={category.id}>
+                                    <h4 className={styles.groupTitle}>{category.title}</h4>
+                                    <div className={styles.skillsList}>
+                                        {category.skills.map((skill, skillIndex) => (
+                                            <Tag key={skillIndex} variant="skill" className={styles.skillTag}>
+                                                {skill}
+                                            </Tag>
+                                        ))}
+                                    </div>
                                 </div>
-                            </div>
-                        ))}
+                            ))}
+                        </div>
                     </div>
                 </div>
             </div>
