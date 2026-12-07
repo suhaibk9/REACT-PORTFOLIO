@@ -8,8 +8,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
     border-radius: 12px;
     color: var(--text-secondary);
     background: var(--glass-bg);
@@ -24,6 +24,10 @@
     transform: translateY(-2px);
 }
 
+.link:active {
+    transform: scale(0.95);
+}
+
 /* Variant: hero (for Hero section) */
 .hero .link {
     background: var(--glass-bg);
@@ -32,6 +36,13 @@
 
 /* Variant: compact (smaller size) */
 .compact .link {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
+}
+
+@media (max-width: 640px) {
+    .link {
+        width: 48px;
+        height: 48px;
+    }
 }

@@ -6,6 +6,7 @@ const projects = [
   {
     icon: "🚆",
     title: "TrainRadar",
+    featured: true,
     description:
       "A real-time train tracking application inspired by FlightRadar. Track all trains passing through any UK station for the current day, view platform numbers, complete train trajectories plotted on interactive OpenStreetMap, real-time arrival/departure times, delays, and cancellation status.",
     tech: [
@@ -23,8 +24,8 @@ const projects = [
     icon: "🎬",
     title: "NetflixGPT",
     description:
-      "A Netflix clone with AI-powered movie recommendations. Features TMDB API integration, Firebase authentication, and OpenAI GPT-3.5 for intelligent content suggestions based on user preferences.",
-    tech: ["React", "Tailwind CSS", "Firebase", "OpenAI", "TMDB API"],
+      "A Netflix clone using TMDB API and Firebase authentication with OpenAI GPT-3.5 integration for intelligent movie recommendations. Built with React, Tailwind CSS, and React Router DOM.",
+    tech: ["React", "Tailwind CSS", "React Router DOM", "Firebase", "OpenAI", "TMDB API"],
     github: "https://github.com/suhaibk9/NetflixGPT",
     live: "https://netflixgpt-react-front.vercel.app",
   },
@@ -32,7 +33,7 @@ const projects = [
     icon: "🍔",
     title: "FoodApp",
     description:
-      "A full-featured food ordering web application with real-time cart management and Stripe payment integration. Browse restaurants, add items to cart, and checkout seamlessly with secure payments.",
+      "A food ordering web app with real-time cart management and Stripe checkout. Browse restaurants, manage your basket, and pay securely.",
     tech: ["React", "Redux", "Tailwind CSS", "Stripe"],
     github: "https://github.com/suhaibk9/FoodApp-React",
     live: "https://foodapp-react-peach.vercel.app",
@@ -41,7 +42,7 @@ const projects = [
     icon: "📖",
     title: "Book Nest",
     description:
-      "A modern Goodreads-like book management application. Browse books, organize with default shelves or create your own custom shelves, user authentication, and responsive design for seamless reading list management.",
+      "A Goodreads-style book tracker where you can browse titles, organise reading lists with default or custom shelves, and manage your library on any device.",
     tech: ["React", "Redux Toolkit", "Tailwind CSS", "DaisyUI", "Axios"],
     github: "https://github.com/suhaibk9/GoodReads_FE",
     live: "https://good-reads-fe.vercel.app",
@@ -49,9 +50,10 @@ const projects = [
   {
     icon: "📚",
     title: "AlgoQuest",
+    badge: "Microservices",
     description:
-      "An algorithm learning platform built with a microservices architecture. Features real-time communication via WebSockets for interactive learning experiences and collaborative problem solving.",
-    tech: ["Node.js", "TypeScript", "Docker", "Redis", "MongoDB"],
+      "An algorithm learning platform built with a microservices architecture using Node.js, Fastify, TypeScript, Docker, Redis, and MongoDB, supporting real-time communication via WebSockets.",
+    tech: ["Node.js", "Fastify", "TypeScript", "Docker", "Redis", "MongoDB", "WebSockets"],
     github: "https://github.com/suhaibk9/AlgoQuest_Backend",
     live: null,
   },

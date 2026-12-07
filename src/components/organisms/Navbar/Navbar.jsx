@@ -13,14 +13,32 @@ const navLinks = [
 
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false)
+    const [scrollProgress, setScrollProgress] = useState(0)
+    const [activeSection, setActiveSection] = useState('')
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     const { isDark, toggleTheme } = useTheme()
 
     useEffect(() => {
         const handleScroll = () => {
-            setIsScrolled(window.scrollY > 50)
+            const scrollY = window.scrollY
+            setIsScrolled(scrollY > 50)
+
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight
+            const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0
+            setScrollProgress(progress)
+
+            const scrollPos = scrollY + 140
+            let current = ''
+            for (const link of navLinks) {
+                const el = document.getElementById(link.id)
+                if (el && el.offsetTop <= scrollPos) {
+                    current = link.id
+                }
+            }
+            setActiveSection(current)
         }
-        window.addEventListener('scroll', handleScroll)
+        handleScroll()
+        window.addEventListener('scroll', handleScroll, { passive: true })
         return () => window.removeEventListener('scroll', handleScroll)
     }, [])
 
@@ -48,6 +66,11 @@ const Navbar = () => {
 
     return (
         <nav className={`${styles.navbar} ${isScrolled ? styles.scrolled : ''}`}>
+            <div
+                className={styles.scrollProgress}
+                style={{ width: `${scrollProgress}%` }}
+                aria-hidden="true"
+            />
             <div className={styles.container}>
                 <a href="#" className={styles.logo}>SK</a>
 
@@ -57,6 +80,7 @@ const Navbar = () => {
                             <a
                                 href={`#${link.id}`}
                                 onClick={(e) => scrollToSection(e, `#${link.id}`)}
+                                className={activeSection === link.id ? styles.activeLink : ''}
                             >
                                 {link.label}
                             </a>

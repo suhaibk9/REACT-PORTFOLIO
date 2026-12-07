@@ -30,6 +30,12 @@ const Contact = () => {
                                 href="mailto:suhaib0900@gmail.com"
                             />
                             <ContactMethod
+                                icon="📞"
+                                label="Phone"
+                                value="+44 7741529186"
+                                href="tel:+447741529186"
+                            />
+                            <ContactMethod
                                 icon="📍"
                                 label="Location"
                                 value="Liverpool, United Kingdom"

@@ -9,14 +9,29 @@ const ProjectCard = ({
     tech = [],
     github,
     live,
+    featured = false,
+    badge,
     className = '',
     ...props
 }) => {
     return (
-        <div className={`${styles.card} fade-in ${className}`} {...props}>
-            <div className={styles.image}>{icon}</div>
+        <div
+            className={`${styles.card} ${featured ? styles.featured : ''} fade-in ${className}`}
+            {...props}
+        >
+            <div className={styles.image}>
+                <span>{icon}</span>
+            </div>
             <div className={styles.body}>
-                <h3 className={styles.title}>{title}</h3>
+                <div className={styles.titleRow}>
+                    <h3 className={styles.title}>{title}</h3>
+                    {featured && (
+                        <span className={styles.featuredBadge}>⭐ Featured</span>
+                    )}
+                    {!featured && badge && (
+                        <span className={styles.metaBadge}>{badge}</span>
+                    )}
+                </div>
                 <p className={styles.description}>{description}</p>
                 <div className={styles.tech}>
                     {tech.map((item, index) => (

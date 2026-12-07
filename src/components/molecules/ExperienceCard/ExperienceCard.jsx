@@ -35,7 +35,18 @@ const ExperienceCard = ({
                                 <h4 className={styles.role}>{position.role}</h4>
                                 <span className={styles.date}>{position.date}</span>
                             </div>
-                            <p className={styles.description}>{position.description}</p>
+                            {position.highlights?.length ? (
+                                <ul className={styles.highlights}>
+                                    {position.highlights.map((item, hIndex) => (
+                                        <li key={hIndex} className={styles.highlightItem}>
+                                            <span className={styles.highlightTitle}>{item.title}</span>
+                                            <span className={styles.highlightDetail}>{item.detail}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <p className={styles.description}>{position.description}</p>
+                            )}
                             <div className={styles.tags}>
                                 {position.tags?.map((tag, tagIndex) => (
                                     <Tag key={tagIndex} variant="position">{tag}</Tag>

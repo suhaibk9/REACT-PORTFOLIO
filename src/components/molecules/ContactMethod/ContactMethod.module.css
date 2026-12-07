@@ -2,10 +2,11 @@
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 1.25rem;
+    min-height: 60px;
+    padding: 1rem 1.25rem;
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
-    border-radius: 12px;
+    border-radius: 14px;
     text-decoration: none;
     color: inherit;
     transition: all 0.3s ease;
@@ -16,6 +17,11 @@
     transform: translateX(5px);
 }
 
+.method:active {
+    transform: scale(0.98);
+    border-color: var(--accent-primary);
+}
+
 .icon {
     font-size: 1.5rem;
     display: flex;
@@ -23,6 +29,7 @@
     justify-content: center;
     width: 48px;
     height: 48px;
+    flex-shrink: 0;
     background: rgba(102, 126, 234, 0.1);
     border-radius: 12px;
 }
@@ -30,6 +37,7 @@
 .details {
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 .label {
@@ -41,4 +49,5 @@
 .value {
     color: var(--text-primary);
     font-weight: 500;
+    overflow-wrap: anywhere;
 }

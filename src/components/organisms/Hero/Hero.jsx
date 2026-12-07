@@ -3,6 +3,13 @@ import { Badge, Button } from '../../atoms'
 import { SocialLinks } from '../../molecules'
 import styles from './Hero.module.css'
 
+const highlights = [
+    { value: '4+ Yrs', label: 'Engineering Exp' },
+    { value: '50K+ Pages', label: 'Virtualised PDF' },
+    { value: 'SSE & Pub/Sub', label: 'Generative UI' },
+    { value: 'First Class', label: 'MSc Distinction' },
+]
+
 const Hero = () => {
     const scrollToSection = (e, sectionId) => {
         e.preventDefault()
@@ -17,7 +24,7 @@ const Hero = () => {
             <div className={styles.container}>
                 <div className={styles.content}>
                     <Badge variant="status" pulse>
-                        Available for opportunities
+                        Senior Frontend Developer • Liverpool, UK
                     </Badge>
 
                     <h1 className={styles.title}>
@@ -25,13 +32,13 @@ const Hero = () => {
                     </h1>
 
                     <p className={styles.subtitle}>
-                        Frontend Engineer • React & TypeScript Specialist
+                        AI Frontend Developer • React, TypeScript &amp; Generative UI
                     </p>
 
                     <p className={styles.description}>
-                        I craft high-performance, production-ready web applications with a focus on
-                        exceptional user experiences, scalable architecture, and clean code. Currently
-                        building the future of legal tech at Fletchers Group.
+                        I build fast, reliable web apps with React and TypeScript. Right now at
+                        Fletchers Solicitors, I work on streaming AI chat interfaces, custom Pub/Sub
+                        engines, and PDF viewers built to handle 50,000+ page documents.
                     </p>
 
                     <SocialLinks variant="hero" className={styles.social} />
@@ -54,6 +61,15 @@ const Hero = () => {
                             View Projects
                         </Button>
                     </div>
+
+                    <div className={styles.highlights}>
+                        {highlights.map((item) => (
+                            <div key={item.label} className={styles.highlightItem}>
+                                <span className={styles.highlightValue}>{item.value}</span>
+                                <span className={styles.highlightLabel}>{item.label}</span>
+                            </div>
+                        ))}
+                    </div>
                 </div>
 
                 <div className={styles.image}>
@@ -62,11 +78,12 @@ const Hero = () => {
                         <div className={styles.frame}>
                             <img
                                 src={profileImage}
-                                alt="Suhaib Khan"
+                                alt="Mohd Suhaib Khan"
                                 className={styles.photo}
                             />
-                            <h3 className={styles.name}>Suhaib Khan</h3>
-                            <p className={styles.role}>AI Frontend Developer @ Fletchers</p>
+                            <h3 className={styles.name}>Mohd Suhaib Khan</h3>
+                            <p className={styles.role}>AI Frontend Developer @ Fletchers Solicitors</p>
+                            <span className={styles.locationPill}>📍 Manchester &amp; Liverpool, UK</span>
                         </div>
                     </div>
                 </div>
