@@ -30,7 +30,7 @@
 
 .label {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--text-muted);
@@ -93,7 +93,7 @@
     padding-top: 1.25rem;
     border-top: 1px solid var(--line);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.8125rem;
     color: var(--text-muted);
 }
 

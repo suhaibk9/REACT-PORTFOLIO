@@ -41,7 +41,7 @@ const Footer = () => {
                         <button
                             type="button"
                             className={styles.toTop}
-                            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                            onClick={() => window.scrollTo({ top: 0 })}
                             aria-label="Back to top"
                         >
                             <Icon name="arrowUp" size={18} />

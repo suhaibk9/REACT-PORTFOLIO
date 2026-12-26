@@ -14,6 +14,7 @@ const Icon = ({ name, size = 20, className = '', ...props }) => {
             height={size}
             viewBox="0 0 24 24"
             className={`icon icon-${name} ${className}`}
+            aria-hidden="true"
             {...props}
         >
             {IconSvg}

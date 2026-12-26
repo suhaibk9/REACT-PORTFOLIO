@@ -89,8 +89,8 @@ const Navbar = () => {
         const target = sectionId === '#top' ? null : document.querySelector(sectionId)
         // Wait a frame so the body scroll lock is released first
         requestAnimationFrame(() => {
-            if (target) target.scrollIntoView({ behavior: 'smooth' })
-            else window.scrollTo({ top: 0, behavior: 'smooth' })
+            if (target) target.scrollIntoView()
+            else window.scrollTo({ top: 0 })
         })
     }
 

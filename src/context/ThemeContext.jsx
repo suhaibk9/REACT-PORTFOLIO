@@ -19,6 +19,7 @@ export const ThemeProvider = ({ children }) => {
     useEffect(() => {
         localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light')
         document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light')
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#0a0a0b' : '#f3f2ec')
     }, [isDark])
 
     const toggleTheme = () => setIsDark(!isDark)

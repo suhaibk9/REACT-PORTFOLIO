@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/src/assets/Favicon.png" />
+  <link rel="icon" type="image/png" href="/src/assets/Favicon-96.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
     content="Mohd Suhaib Khan - Senior Frontend Developer specializing in React, TypeScript, Generative UI, and high-performance web applications. Currently AI Frontend Developer at Fletchers Solicitors." />
@@ -18,6 +18,12 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
     rel="stylesheet" />
+  <script>
+    // Apply the saved theme before first paint so light mode doesn't flash dark
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light'
+    } catch { /* storage unavailable: keep the dark default */ }
+  </script>
   <title>Suhaib Khan | Senior Frontend Developer</title>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="aafce1fe-a644-4a9e-a344-9b5f18c14205"></script>
 </head>

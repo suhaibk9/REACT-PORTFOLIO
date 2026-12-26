@@ -6,7 +6,7 @@
     /* Canvas & surfaces — dark (default) */
     --bg-primary: #0a0a0b;
     --bg-secondary: #111113;
-    --surface: #131315;
+    --surface: #141417;
     --surface-2: #19191c;
     --line: rgba(255, 255, 255, 0.08);
     --line-strong: rgba(255, 255, 255, 0.16);
@@ -14,7 +14,7 @@
     /* Text */
     --text-primary: #f2f2f0;
     --text-secondary: #c2c2c6;
-    --text-muted: #8f8f96;
+    --text-muted: #9d9da5;
 
     /* Accent — electric lime */
     --accent: #d4ff3f;
@@ -22,7 +22,7 @@
     --on-accent: #0a0a0b;            /* text on accent fill */
     --accent-soft: rgba(212, 255, 63, 0.1);
     --accent-line: rgba(212, 255, 63, 0.35);
-    --accent-glow: rgba(212, 255, 63, 0.16);
+    --accent-glow: rgba(212, 255, 63, 0.11);
 
     /* Legacy aliases (kept so any older selectors still resolve) */
     --accent-primary: var(--accent-ink);
@@ -34,6 +34,7 @@
     /* Layout */
     --container-max: 1180px;
     --gutter: clamp(1rem, 4vw, 2rem);
+    --section-space: clamp(4.5rem, 9vw, 7.5rem);
     --radius-sm: 8px;
     --radius: 14px;
     --radius-lg: 20px;
@@ -50,7 +51,6 @@
     --transition-medium: 0.35s var(--ease-out);
     --transition-slow: 0.7s var(--ease-out);
 
-    --mouse-glow-color: rgba(212, 255, 63, 0.07);
 
     /* Status & semantic */
     --status-bg: rgba(74, 222, 128, 0.08);
@@ -82,11 +82,10 @@
     --accent-line: rgba(74, 107, 0, 0.35);
     --accent-glow: rgba(160, 210, 0, 0.18);
 
-    --mouse-glow-color: rgba(140, 190, 0, 0.08);
 
     --status-bg: rgba(21, 128, 61, 0.08);
     --status-border: rgba(21, 128, 61, 0.28);
-    --status-color: #15803d;
+    --status-color: #126b34;
     --status-dot: #16a34a;
     --error-color: #dc2626;
 

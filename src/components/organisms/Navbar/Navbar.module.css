@@ -33,7 +33,7 @@
 
 .scrolled .bar,
 .menuOpen .bar {
-    background: color-mix(in srgb, var(--bg-primary) 72%, transparent);
+    background: color-mix(in srgb, var(--bg-primary) 90%, transparent);
     border-color: var(--line);
     backdrop-filter: blur(18px) saturate(160%);
     -webkit-backdrop-filter: blur(18px) saturate(160%);
@@ -82,7 +82,7 @@
     background: var(--accent);
     color: var(--on-accent);
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.8125rem;
     font-weight: 500;
     letter-spacing: -0.02em;
     transition: transform var(--transition-medium);
@@ -311,7 +311,7 @@
 
     .mobileIndex {
         font-family: var(--font-mono);
-        font-size: 0.75rem;
+        font-size: 0.8125rem;
         letter-spacing: 0.06em;
         color: var(--text-muted);
         min-width: 1.6rem;

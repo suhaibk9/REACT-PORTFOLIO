@@ -1,5 +1,6 @@
 import { SectionHeader } from "../../atoms";
 import { ProjectCard } from "../../molecules";
+import trainRadarImage from "../../../assets/projects/trainradar.jpg";
 import styles from "./Projects.module.css";
 
 const projects = [
@@ -7,6 +8,7 @@ const projects = [
     title: "TrainRadar",
     tagline: "Live UK rail, plotted in real time.",
     featured: true,
+    image: trainRadarImage,
     description:
       "A real-time train tracking application inspired by FlightRadar. Track all trains passing through any UK station for the current day, view platform numbers, complete train trajectories plotted on interactive OpenStreetMap, real-time arrival/departure times, delays, and cancellation status.",
     tech: [

@@ -1,5 +1,5 @@
 .about {
-    padding: clamp(5rem, 10vw, 8rem) var(--gutter) clamp(2.5rem, 5vw, 4rem);
+    padding: var(--section-space) var(--gutter) 0;
     position: relative;
 }
 
@@ -60,7 +60,7 @@
 
 .fact dt {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--text-muted);
@@ -89,7 +89,7 @@
     padding: 1rem 1.4rem;
     border-bottom: 1px solid var(--line);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.8125rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
@@ -130,7 +130,7 @@
 
 .groupIndex {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     color: var(--text-muted);
 }
 

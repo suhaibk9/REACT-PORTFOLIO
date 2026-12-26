@@ -31,6 +31,7 @@ const SocialLinks = ({
                     rel="noopener noreferrer"
                     className={styles.link}
                     title={link.label}
+                    aria-label={link.label}
                 >
                     <Icon name={link.name} size={size} />
                 </a>

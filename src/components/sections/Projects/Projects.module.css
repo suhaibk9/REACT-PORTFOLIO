@@ -1,5 +1,5 @@
 .projects {
-    padding: clamp(2.5rem, 5vw, 4rem) var(--gutter);
+    padding: var(--section-space) var(--gutter) 0;
     position: relative;
 }
 

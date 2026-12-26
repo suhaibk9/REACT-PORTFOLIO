@@ -15,7 +15,7 @@
     padding-bottom: 1rem;
     border-bottom: 1px dashed var(--line-strong);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.8125rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--text-muted);

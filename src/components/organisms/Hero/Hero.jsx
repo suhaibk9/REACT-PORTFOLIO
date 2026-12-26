@@ -1,4 +1,4 @@
-import profileImage from '../../../assets/Avatar-900.png'
+import profileImage from '../../../assets/Avatar-600.webp'
 import { Badge, Button } from '../../atoms'
 import { SocialLinks } from '../../molecules'
 import styles from './Hero.module.css'
@@ -7,7 +7,7 @@ const highlights = [
     { value: '4+', label: 'Years building production React apps' },
     { value: '50K+', label: 'Page PDFs rendered smoothly in the browser' },
     { value: '2', label: 'Industries: aerospace and legal tech' },
-    { value: '5', label: 'Side projects, four of them live' },
+    { value: '5', label: 'Side projects, all with source on GitHub' },
 ]
 
 const stack = [
@@ -19,7 +19,7 @@ const stack = [
 const Hero = () => {
     const scrollToSection = (e, sectionId) => {
         e.preventDefault()
-        document.querySelector(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+        document.querySelector(sectionId)?.scrollIntoView()
     }
 
     return (
@@ -88,8 +88,8 @@ const Hero = () => {
                                 src={profileImage}
                                 alt="Portrait of Mohd Suhaib Khan"
                                 className={styles.photo}
-                                width="900"
-                                height="1350"
+                                width="600"
+                                height="900"
                                 fetchPriority="high"
                             />
                         </div>

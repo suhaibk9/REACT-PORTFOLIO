@@ -49,7 +49,7 @@ const ContactForm = ({ className = '', ...props }) => {
 
     if (status.submitted) {
         return (
-            <div className={`${styles.success} ${className}`} {...props}>
+            <div className={`${styles.success} ${className}`} role="status" {...props}>
                 <div className={styles.successIcon}><Icon name="check" size={28} /></div>
                 <h3 className={styles.successTitle}>Message sent.</h3>
                 <p className={styles.successMessage}>
@@ -106,7 +106,7 @@ const ContactForm = ({ className = '', ...props }) => {
             />
 
             {status.error && (
-                <div className={styles.error}>
+                <div className={styles.error} role="alert">
                     <Icon name="x" size={16} /> {status.error}
                 </div>
             )}

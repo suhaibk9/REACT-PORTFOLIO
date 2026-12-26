@@ -9,6 +9,7 @@ const ProjectCard = ({
     tech = [],
     github,
     live,
+    image,
     featured = false,
     badge,
     className = '',
@@ -37,19 +38,18 @@ const ProjectCard = ({
                 ) : (
                     badge && <span className={styles.metaBadge}>{badge}</span>
                 )}
-                <a
-                    href={primaryHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.arrow}
-                    aria-label={`Open ${title}`}
-                >
+                <span className={styles.arrow} aria-hidden="true">
                     <Icon name="arrowUpRight" size={18} />
-                </a>
+                </span>
             </div>
 
             <div className={styles.body}>
-                <h3 className={styles.title}>{title}</h3>
+                {/* The title link stretches over the whole card */}
+                <h3 className={styles.title}>
+                    <a href={primaryHref} target="_blank" rel="noopener noreferrer">
+                        {title}
+                    </a>
+                </h3>
                 {tagline && <p className={styles.tagline}>{tagline}</p>}
                 <p className={styles.description}>{description}</p>
             </div>
@@ -67,6 +67,7 @@ const ProjectCard = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.link}
+                        aria-label={`Code for ${title}`}
                     >
                         <Icon name="github" size={16} />
                         Code
@@ -77,6 +78,7 @@ const ProjectCard = ({
                             target="_blank"
                             rel="noopener noreferrer"
                             className={`${styles.link} ${styles.linkLive}`}
+                            aria-label={`Live demo of ${title}`}
                         >
                             Live demo
                             <Icon name="arrowUpRight" size={16} />
@@ -84,6 +86,12 @@ const ProjectCard = ({
                     )}
                 </div>
             </div>
+
+            {image && (
+                <div className={styles.media}>
+                    <img src={image} alt={`${title} home screen`} width="1280" height="720" loading="lazy" />
+                </div>
+            )}
         </article>
     )
 }
