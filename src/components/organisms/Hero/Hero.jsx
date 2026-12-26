@@ -6,8 +6,8 @@ import styles from './Hero.module.css'
 const highlights = [
     { value: '4+', label: 'Years building production React apps' },
     { value: '50K+', label: 'Page PDFs rendered smoothly in the browser' },
-    { value: '1', label: 'Sole frontend owner, product UI built from scratch' },
-    { value: 'AI', label: 'Streaming chat UI on a custom Pub/Sub, zero jank' },
+    { value: '2', label: 'Industries: aerospace and legal tech' },
+    { value: '5', label: 'Side projects, four of them live' },
 ]
 
 const stack = [
@@ -50,9 +50,8 @@ const Hero = () => {
                     </p>
 
                     <p className={`${styles.description} ${styles.reveal} ${styles.d5}`}>
-                        Currently at Fletchers Solicitors, shipping streaming AI chat, custom
-                        Pub/Sub engines and PDF viewers that handle 50,000+ page documents
-                        with React &amp; TypeScript.
+                        Currently the sole frontend owner at Fletchers Solicitors, where I'm
+                        building Fletch, an internal AI chatbot, with React &amp; TypeScript.
                     </p>
 
                     <div className={`${styles.cta} ${styles.reveal} ${styles.d6}`}>

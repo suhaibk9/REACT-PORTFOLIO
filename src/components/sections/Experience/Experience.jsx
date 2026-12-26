@@ -14,7 +14,7 @@ const experiences = [
                 highlights: [
                     {
                         title: 'Sole Frontend Ownership',
-                        detail: 'Built the entire frontend application from scratch in React and TypeScript, taking full ownership from early design through to production delivery.'
+                        detail: 'Built the entire frontend application from scratch in React and TypeScript, from early design through to production.'
                     },
                     {
                         title: 'Fletch AI & Generative UI',
@@ -55,11 +55,11 @@ const experiences = [
                 highlights: [
                     {
                         title: 'Suppliers Portal Development',
-                        detail: 'Engineered a comprehensive Suppliers Portal using React.js and AG Grid with infinite scroll to efficiently handle large invoice and order datasets.'
+                        detail: 'Built a Suppliers Portal in React.js and AG Grid, with infinite scroll for large invoice and order datasets.'
                     },
                     {
                         title: 'Executive Metrics Dashboard',
-                        detail: 'Designed and developed executive-level dashboards using React.js and Chart.js to visualise key business metrics and support strategic decision-making.'
+                        detail: 'Designed and built dashboards in React.js and Chart.js that show executives key business metrics.'
                     },
                     {
                         title: 'Interactive Map Interface',
@@ -67,7 +67,7 @@ const experiences = [
                     },
                     {
                         title: 'Customer Order Management Application',
-                        detail: 'Streamlined order processing workflows using React, TypeScript, and Formik, improving accuracy and processing speed.'
+                        detail: 'Improved the accuracy and speed of order processing workflows using React, TypeScript, and Formik.'
                     },
                     {
                         title: 'State Management & Mentorship',
@@ -85,10 +85,6 @@ const experiences = [
                         detail: 'Contributed to frontend development across multiple internal enterprise applications using JavaScript, React.js, HTML5, and CSS3.'
                     },
                     {
-                        title: 'Frontend Architecture & UI Patterns',
-                        detail: 'Strengthened understanding of frontend architecture, component design, and reusable UI patterns in a large enterprise environment.'
-                    },
-                    {
                         title: 'Feature Delivery & Collaboration',
                         detail: 'Supported feature development, bug fixes, and UI improvements under guidance from senior engineers.'
                     }
@@ -100,12 +96,12 @@ const experiences = [
                 date: 'Dec 2019 – Sep 2020',
                 highlights: [
                     {
-                        title: 'Comprehensive Training',
-                        detail: 'Completed comprehensive hands-on training in HTML5, CSS3, JavaScript, and React.js, building a strong frontend foundation.'
+                        title: 'Frontend Training',
+                        detail: 'Completed hands-on training in HTML5, CSS3, JavaScript, and React.js.'
                     },
                     {
                         title: 'Smart Interviewer Project',
-                        detail: 'Solely designed, implemented, and delivered the entire frontend for the Smart Interviewer project from scratch, optimising interview scheduling efficiency.'
+                        detail: 'Designed, built, and delivered the entire frontend for the Smart Interviewer project on my own, making interview scheduling more efficient.'
                     }
                 ],
                 tags: ['HTML5', 'CSS3', 'JavaScript', 'React.js']

@@ -23,7 +23,7 @@ const projects = [
   {
     title: "NetflixGPT",
     description:
-      "A Netflix clone using TMDB API and Firebase authentication with OpenAI GPT-3.5 integration for intelligent movie recommendations. Built with React, Tailwind CSS, and React Router DOM.",
+      "A Netflix clone using TMDB API and Firebase authentication with OpenAI GPT-3.5 integration for movie recommendations. Built with React, Tailwind CSS, and React Router DOM.",
     tech: ["React", "Tailwind CSS", "React Router DOM", "Firebase", "OpenAI", "TMDB API"],
     github: "https://github.com/suhaibk9/NetflixGPT",
     live: "https://netflixgpt-react-front.vercel.app",
