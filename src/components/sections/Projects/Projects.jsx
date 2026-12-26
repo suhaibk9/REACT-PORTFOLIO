@@ -1,86 +1,102 @@
-import { SectionHeader } from "../../atoms";
-import { ProjectCard } from "../../molecules";
-import trainRadarImage from "../../../assets/projects/trainradar.jpg";
-import styles from "./Projects.module.css";
+import { useEffect, useRef } from 'react'
+import { SectionHeader } from '../../atoms'
+import { ProjectCard } from '../../molecules'
+import { PROJECTS } from '../../../constants/projects'
+import useScrollFrame from '../../../hooks/useScrollFrame'
+import AlgoQuestVisual from './AlgoQuestVisual'
+import styles from './Projects.module.css'
 
-const projects = [
-  {
-    title: "TrainRadar",
-    tagline: "Live UK rail, plotted in real time.",
-    featured: true,
-    image: trainRadarImage,
-    description:
-      "A real-time train tracking application inspired by FlightRadar. Track all trains passing through any UK station for the current day, view platform numbers, complete train trajectories plotted on interactive OpenStreetMap, real-time arrival/departure times, delays, and cancellation status.",
-    tech: [
-      "React",
-      "Redux Toolkit",
-      "Leaflet",
-      "Node.js",
-      "Material UI",
-      "Tailwind CSS",
-    ],
-    github: "https://github.com/suhaibk9/RealtimTrains_Frontend",
-    live: "https://realtim-trains-frontend.vercel.app",
-  },
-  {
-    title: "NetflixGPT",
-    description:
-      "A Netflix clone using TMDB API and Firebase authentication with OpenAI GPT-3.5 integration for movie recommendations. Built with React, Tailwind CSS, and React Router DOM.",
-    tech: ["React", "Tailwind CSS", "React Router DOM", "Firebase", "OpenAI", "TMDB API"],
-    github: "https://github.com/suhaibk9/NetflixGPT",
-    live: "https://netflixgpt-react-front.vercel.app",
-  },
-  {
-    title: "FoodApp",
-    description:
-      "A food ordering web app with real-time cart management and Stripe checkout. Browse restaurants, manage your basket, and pay securely.",
-    tech: ["React", "Redux", "Tailwind CSS", "Stripe"],
-    github: "https://github.com/suhaibk9/FoodApp-React",
-    live: "https://foodapp-react-peach.vercel.app",
-  },
-  {
-    title: "Book Nest",
-    description:
-      "A Goodreads-style book tracker where you can browse titles, organise reading lists with default or custom shelves, and manage your library on any device.",
-    tech: ["React", "Redux Toolkit", "Tailwind CSS", "DaisyUI", "Axios"],
-    github: "https://github.com/suhaibk9/GoodReads_FE",
-    live: "https://good-reads-fe.vercel.app",
-  },
-  {
-    title: "AlgoQuest",
-    badge: "Microservices",
-    description:
-      "An algorithm learning platform built with a microservices architecture using Node.js, Fastify, TypeScript, Docker, Redis, and MongoDB, supporting real-time communication via WebSockets.",
-    tech: ["Node.js", "Fastify", "TypeScript", "Docker", "Redis", "MongoDB", "WebSockets"],
-    github: "https://github.com/suhaibk9/AlgoQuest_Backend",
-    live: null,
-  },
-];
+// Keep in step with the media query in Projects.module.css
+const GALLERY =
+    '(min-width: 1100px) and (min-height: 680px) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
 
 const Projects = () => {
-  return (
-    <section className={styles.projects} id="projects">
-      <div className={styles.container}>
-        <SectionHeader
-          index="03"
-          label="Projects"
-          title="Things I've built"
-          accent="for fun."
-          subtitle="Side projects where I get to play with new ideas end-to-end."
-        />
+    const sectionRef = useRef(null)
+    const trackRef = useRef(null)
+    const barRef = useRef(null)
+    const travel = useRef(0)
+    const focusFrame = useRef(0)
 
-        <div className={styles.grid}>
-          {projects.map((project, index) => (
-            <ProjectCard
-              key={project.title}
-              index={String(index + 1).padStart(2, "0")}
-              {...project}
-            />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+    // The section is as tall as the track is wide, so one pixel of scrolling
+    // moves the cards one pixel sideways.
+    useEffect(() => {
+        const section = sectionRef.current
+        const track = trackRef.current
+        const media = window.matchMedia(GALLERY)
+        const measure = () => {
+            travel.current = media.matches
+                ? Math.max(0, track.scrollWidth - document.documentElement.clientWidth)
+                : 0
+            section.style.setProperty('--travel', `${travel.current}px`)
+        }
+        const observer = new ResizeObserver(measure)
+        observer.observe(track)
+        observer.observe(document.documentElement)
+        media.addEventListener('change', measure)
+        return () => {
+            observer.disconnect()
+            media.removeEventListener('change', measure)
+        }
+    }, [])
 
-export default Projects;
+    useScrollFrame(
+        (vh) => {
+            const rect = sectionRef.current.getBoundingClientRect()
+            if (rect.top > vh || rect.bottom < 0) return
+            const x = Math.min(travel.current, Math.max(0, -rect.top))
+            trackRef.current.style.transform = `translate3d(${-x}px, 0, 0)`
+            barRef.current.style.transform = `scaleX(${travel.current ? x / travel.current : 0})`
+        },
+        {
+            query: GALLERY,
+            cleanup: () => {
+                trackRef.current.style.transform = ''
+            },
+        }
+    )
+
+    // Tabbing to a card that is off to the side scrolls it into place.
+    const handleFocus = (e) => {
+        if (!travel.current || !e.target.matches(':focus-visible')) return
+        const card = e.target.closest('article')
+        if (!card) return
+        // Wait a frame so two quick focus changes only scroll once.
+        cancelAnimationFrame(focusFrame.current)
+        focusFrame.current = requestAnimationFrame(() => {
+            const rect = card.getBoundingClientRect()
+            const offset = rect.left + rect.width / 2 - window.innerWidth / 2
+            if (Math.abs(offset) > 80) window.scrollBy({ top: offset, behavior: 'instant' })
+        })
+    }
+
+    return (
+        <section className={styles.projects} id="projects" ref={sectionRef}>
+            <div className={styles.pin}>
+                <div className={styles.track} ref={trackRef} onFocus={handleFocus}>
+                    <SectionHeader
+                        index="03"
+                        label="Projects"
+                        title="Things I've built"
+                        accent="for fun."
+                        subtitle="Side projects where I get to play with new ideas end-to-end."
+                        className={styles.intro}
+                    />
+                    {PROJECTS.map((project, index) => (
+                        <ProjectCard
+                            key={project.title}
+                            index={String(index + 1).padStart(2, '0')}
+                            visual={project.title === 'AlgoQuest' ? <AlgoQuestVisual /> : undefined}
+                            className={styles.card}
+                            {...project}
+                        />
+                    ))}
+                </div>
+                <div className={styles.progress} aria-hidden="true">
+                    <span ref={barRef} />
+                </div>
+            </div>
+        </section>
+    )
+}
+
+export default Projects

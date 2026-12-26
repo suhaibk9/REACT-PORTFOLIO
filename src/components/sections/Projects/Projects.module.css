@@ -3,19 +3,76 @@
     position: relative;
 }
 
-.container {
+.track {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
     max-width: var(--container-max);
     margin: 0 auto;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(0.85rem, 2vw, 1.25rem);
+.progress {
+    display: none;
 }
 
-@media (max-width: 800px) {
-    .grid {
-        grid-template-columns: 1fr;
+/* Sideways gallery. Keep in step with GALLERY in Projects.jsx */
+@media (min-width: 1100px) and (min-height: 680px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .projects {
+        height: calc(100vh + var(--travel, 0px));
+        margin-top: var(--section-space);
+        padding: 0;
+    }
+
+    .projects[id] {
+        scroll-margin-top: 0;
+    }
+
+    .pin {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        overflow: clip;
+    }
+
+    .track {
+        --edge: max(var(--gutter), calc((100vw - var(--container-max)) / 2));
+        flex-direction: row;
+        align-items: center;
+        gap: clamp(1.5rem, 3vw, 3rem);
+        width: max-content;
+        max-width: none;
+        margin: 0;
+        padding: 3rem var(--edge) 0;
+        will-change: transform;
+    }
+
+    .intro {
+        width: min(38vw, 520px);
+        margin: 0 3vw 0 0;
+    }
+
+    .card {
+        width: min(80vw, 1120px);
+        min-height: min(64vh, 540px);
+    }
+
+    .progress {
+        position: absolute;
+        left: max(var(--gutter), calc((100vw - var(--container-max)) / 2));
+        right: max(var(--gutter), calc((100vw - var(--container-max)) / 2));
+        bottom: 5vh;
+        display: block;
+        height: 2px;
+        background: var(--line);
+    }
+
+    .progress span {
+        display: block;
+        height: 100%;
+        background: var(--accent-ink);
+        transform: scaleX(0);
+        transform-origin: left;
     }
 }

@@ -42,145 +42,71 @@
     color: var(--accent-ink);
 }
 
-.facts {
+/* Tech stack rows: a lime wipe follows the pointer from row to row */
+.stack {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    border-top: 1px solid var(--line-strong);
+}
+
+.row {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: 2rem;
-    border-top: 1px solid var(--line);
-}
-
-.fact {
-    padding: 1rem 1rem 0 0;
-}
-
-.fact + .fact {
-    padding-left: 1rem;
-    border-left: 1px solid var(--line);
-}
-
-.fact dt {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 0.3rem;
-}
-
-.fact dd {
-    font-size: 0.92rem;
-    font-weight: 500;
-    color: var(--text-primary);
-    line-height: 1.4;
-}
-
-/* Stack card */
-.stackCard {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-}
-
-.stackHeader {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem 1.4rem;
-    border-bottom: 1px solid var(--line);
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-.stackTitle {
-    color: var(--text-primary);
-}
-
-.stackCount {
-    color: var(--accent-ink);
-}
-
-.groups {
-    display: flex;
-    flex-direction: column;
-}
-
-.group {
-    padding: 1.2rem 1.4rem;
-    border-bottom: 1px solid var(--line);
-    transition: background-color var(--transition-fast);
-}
-
-.group:last-child {
-    border-bottom: none;
-}
-
-.groupTitle {
-    display: flex;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 0.5rem clamp(1rem, 4vw, 3rem);
     align-items: baseline;
-    gap: 0.6rem;
-    font-size: 0.92rem;
-    font-weight: 550;
-    color: var(--text-primary);
-    letter-spacing: -0.01em;
-    margin-bottom: 0.75rem;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--line);
+    isolation: isolate;
+    transition: color 0.3s var(--ease-out), padding 0.45s var(--ease-out);
 }
 
-.groupIndex {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--text-muted);
+.row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--accent);
+    border-radius: var(--radius-sm);
+    transform: scaleY(0);
+    transition: transform 0.35s var(--ease-out);
 }
 
-.skillsList {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
+.row dt {
+    font-size: clamp(1.4rem, 3.2vw, 2.3rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+}
+
+.row dd {
+    color: var(--text-secondary);
+    line-height: 1.55;
+    transition: color 0.3s var(--ease-out);
 }
 
 @media (max-width: 960px) {
     .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .row {
         grid-template-columns: 1fr;
     }
 }
 
-@media (max-width: 480px) {
-    .facts {
-        grid-template-columns: 1fr;
-    }
-
-    .fact,
-    .fact + .fact {
-        display: flex;
-        justify-content: space-between;
-        gap: 1rem;
-        padding: 0.8rem 0;
-        border-left: none;
-        border-bottom: 1px solid var(--line);
-    }
-
-    .fact dt {
-        margin: 0;
-    }
-
-    .fact dd {
-        text-align: right;
-    }
-
-    .group {
-        padding: 1.1rem;
-    }
-
-    .stackHeader {
-        padding: 0.9rem 1.1rem;
-    }
-}
-
-/* Hover effects only on devices with a real pointer (no sticky hover on touch) */
 @media (hover: hover) and (pointer: fine) {
-    .group:hover {
-        background: var(--surface-2);
+    .row:hover {
+        color: var(--on-accent);
+        padding-inline: 1.25rem;
+    }
+
+    .row:hover dd {
+        color: var(--on-accent);
+    }
+
+    .row:hover::before {
+        transform: none;
     }
 }

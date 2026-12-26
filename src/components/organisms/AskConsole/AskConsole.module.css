@@ -1,0 +1,210 @@
+.console {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.2rem 1rem;
+    padding: 1rem 1.4rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.title {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+/* Fixed height, so streaming never moves the page */
+.output {
+    height: 510px;
+    padding: 1.4rem;
+    overflow: hidden;
+}
+
+.question {
+    width: fit-content;
+    max-width: 90%;
+    margin: 0 0 1.1rem auto;
+    padding: 0.55rem 1rem;
+    border-radius: 18px 18px 4px 18px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.text {
+    font-size: 1.02rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    margin-bottom: 1.1rem;
+}
+
+.caret {
+    display: inline-block;
+    width: 0.5em;
+    height: 1em;
+    margin-left: 0.15em;
+    vertical-align: -0.15em;
+    background: var(--accent-ink);
+}
+
+.call {
+    padding: 1rem;
+    border-radius: var(--radius);
+    background: var(--bg-primary);
+    border: 1px dashed var(--line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--accent-ink);
+}
+
+/* The component opens out of the space its JSON was in */
+.tool {
+    animation: mount 0.7s var(--ease-out);
+}
+
+@keyframes mount {
+    from {
+        clip-path: inset(0 0 70% 0 round 14px);
+        transform: translateY(10px);
+        opacity: 0.2;
+    }
+    to {
+        clip-path: inset(0 0 0 0 round 14px);
+        transform: none;
+        opacity: 1;
+    }
+}
+
+.role {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--bg-primary);
+}
+
+.role > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+}
+
+.role > div + div {
+    border-top: 1px solid var(--line);
+}
+
+.role dt {
+    color: var(--text-muted);
+}
+
+.role dd {
+    font-weight: 550;
+    text-align: right;
+}
+
+.project {
+    position: relative;
+    display: block;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+}
+
+.project img {
+    width: 100%;
+    max-height: 290px;
+    object-fit: cover;
+    object-position: top;
+}
+
+.project span {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 500;
+}
+
+.contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1rem 1.4rem 1.3rem;
+    border-top: 1px solid var(--line);
+}
+
+.prompt {
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.prompt[aria-pressed='true'] {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.prompt:active {
+    transform: scale(0.97);
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .prompt:hover:not([aria-pressed='true']) {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--on-accent);
+    }
+}
+
+@media (max-width: 560px) {
+    .output {
+        height: 610px;
+        padding: 1.1rem;
+    }
+
+    .head,
+    .prompts {
+        padding-inline: 1.1rem;
+    }
+}

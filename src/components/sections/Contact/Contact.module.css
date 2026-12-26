@@ -8,8 +8,24 @@
     margin: 0 auto;
 }
 
-.hero {
-    margin-bottom: clamp(3rem, 6vw, 4.5rem);
+/* Lime sheet. Tokens are remapped so everything inside turns to dark ink. */
+.sheet {
+    --closed: 0;
+    /* Never reaches the text, whatever the screen width */
+    --edge: max(calc(var(--gutter) * 0.6), calc((100vw - var(--container-max)) * 0.35));
+    --text-primary: #0a0a0b;
+    --text-secondary: #0a0a0b;
+    --text-muted: #2f3a08;
+    --accent-ink: #0a0a0b;
+    --line: rgba(10, 10, 11, 0.2);
+    --line-strong: rgba(10, 10, 11, 0.45);
+    --surface-2: #0a0a0b;
+
+    margin: 0 calc(-1 * var(--gutter)) clamp(3rem, 6vw, 4.5rem);
+    padding: clamp(3.5rem, 9vw, 8rem) var(--gutter);
+    background: var(--accent);
+    color: var(--text-primary);
+    clip-path: inset(0 calc(var(--closed) * var(--edge)) round calc(var(--closed) * 48px));
 }
 
 .eyebrow {
@@ -35,13 +51,13 @@
 }
 
 .title {
-    font-size: clamp(2.4rem, 7vw, 5rem);
+    font-size: clamp(3rem, 10.5vw, 9rem);
     font-weight: 600;
     letter-spacing: -0.045em;
     line-height: 1;
     color: var(--text-primary);
-    max-width: 14ch;
-    margin-bottom: 2rem;
+    max-width: 11ch;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
 .title :global(.serif) {

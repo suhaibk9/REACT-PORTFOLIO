@@ -49,8 +49,12 @@ const Footer = () => {
                     </div>
                 </div>
 
-                <div className={styles.wordmark} aria-hidden="true">
-                    Suhaib Khan
+                <div className={`${styles.wordmark} fade-in`} aria-hidden="true">
+                    {[...'Suhaib Khan'].map((letter, i) => (
+                        <span key={i} style={{ '--i': i }}>
+                            {letter}
+                        </span>
+                    ))}
                 </div>
 
                 <div className={styles.bottom}>

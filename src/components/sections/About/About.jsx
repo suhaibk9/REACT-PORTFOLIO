@@ -1,4 +1,5 @@
-import { SectionHeader, Tag } from '../../atoms'
+import { SectionHeader } from '../../atoms'
+import { AskConsole } from '../../organisms'
 import styles from './About.module.css'
 
 const skillsData = [
@@ -70,30 +71,19 @@ const About = () => {
                         </p>
                     </div>
 
-                    <div className={`${styles.stackCard} fade-in`}>
-                        <div className={styles.stackHeader}>
-                            <span className={styles.stackTitle}>Tech stack</span>
-                        </div>
-
-                        <div className={styles.groups}>
-                            {skillsData.map((category, i) => (
-                                <div className={styles.group} key={category.id}>
-                                    <h4 className={styles.groupTitle}>
-                                        <span className={styles.groupIndex}>0{i + 1}</span>
-                                        {category.title}
-                                    </h4>
-                                    <div className={styles.skillsList}>
-                                        {category.skills.map((skill) => (
-                                            <Tag key={skill} variant="skill">
-                                                {skill}
-                                            </Tag>
-                                        ))}
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
+                    <div className="fade-in">
+                        <AskConsole />
                     </div>
                 </div>
+
+                <dl className={`${styles.stack} fade-in`} aria-label="Tech stack">
+                    {skillsData.map((category) => (
+                        <div className={styles.row} key={category.id}>
+                            <dt>{category.title}</dt>
+                            <dd>{category.skills.join(', ')}</dd>
+                        </div>
+                    ))}
+                </dl>
             </div>
         </section>
     )

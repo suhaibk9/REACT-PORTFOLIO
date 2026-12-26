@@ -10,6 +10,7 @@ const ProjectCard = ({
     github,
     live,
     image,
+    visual,
     featured = false,
     badge,
     className = '',
@@ -27,7 +28,7 @@ const ProjectCard = ({
 
     return (
         <article
-            className={`${styles.card} ${featured ? styles.featured : ''} fade-in ${className}`}
+            className={`${styles.card} ${styles.featured} fade-in ${className}`}
             onPointerMove={handleMove}
             {...props}
         >
@@ -87,6 +88,7 @@ const ProjectCard = ({
                 </div>
             </div>
 
+            {visual && <div className={styles.media}>{visual}</div>}
             {image && (
                 <div className={styles.media}>
                     <img src={image} alt={`${title} home screen`} width="1280" height="720" loading="lazy" />

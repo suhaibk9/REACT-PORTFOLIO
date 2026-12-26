@@ -1,4 +1,16 @@
+import { Fragment } from 'react'
 import styles from './SectionHeader.module.css'
+
+// Each word rises out of its own mask, one after the other.
+const Words = ({ text, offset = 0 }) =>
+    text.split(' ').map((word, i) => (
+        <Fragment key={i}>
+            {i > 0 && ' '}
+            <span className={styles.word}>
+                <span style={{ '--i': offset + i }}>{word}</span>
+            </span>
+        </Fragment>
+    ))
 
 /**
  * Editorial section header:
@@ -22,11 +34,13 @@ const SectionHeader = ({
                 <span className={styles.rule} aria-hidden="true" />
             </div>
             <h2 className={styles.title}>
-                {title}
+                <Words text={title} />
                 {accent && (
                     <>
                         {' '}
-                        <span className="serif">{accent}</span>
+                        <span className="serif">
+                            <Words text={accent} offset={title.split(' ').length} />
+                        </span>
                     </>
                 )}
             </h2>

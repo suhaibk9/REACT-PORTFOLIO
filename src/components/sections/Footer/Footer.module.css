@@ -71,7 +71,7 @@
     transition: transform var(--transition-medium);
 }
 
-/* Giant outlined wordmark */
+/* Giant wordmark: letters rise from below, one by one */
 .wordmark {
     margin: clamp(2rem, 5vw, 3rem) 0 0.5rem;
     font-size: clamp(3.4rem, 15.5vw, 13rem);
@@ -80,9 +80,27 @@
     line-height: 0.85;
     white-space: nowrap;
     text-align: center;
-    color: var(--surface-2);
+    color: var(--text-primary);
     user-select: none;
-    transition: color 0.6s var(--ease-out);
+    overflow: hidden;
+    padding: 0.08em 0 0.06em;
+}
+
+.wordmark span {
+    display: inline-block;
+    white-space: pre;
+    transform: translateY(110%);
+    transition: transform 0.9s calc(var(--i) * 0.035s) var(--ease-out), color 0.3s;
+}
+
+.wordmark:global(.visible) span {
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wordmark span {
+        transform: none;
+    }
 }
 
 .bottom {
@@ -123,8 +141,10 @@
         transform: translateY(-3px);
     }
 
-    .footer:hover .wordmark {
-        color: var(--accent-soft);
+    .wordmark:global(.visible) span:hover {
+        color: var(--accent-ink);
+        transform: translateY(-4%);
+        transition-delay: 0s;
     }
 }
 

@@ -1,0 +1,46 @@
+.wrap {
+    overflow: hidden;
+    padding: 2.5vw 0;
+    pointer-events: none;
+}
+
+.band {
+    width: 104vw;
+    margin-left: -2vw;
+    background: var(--accent);
+    color: var(--on-accent);
+    transform: rotate(-1.6deg);
+    pointer-events: auto;
+}
+
+.track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+}
+
+.list {
+    display: flex;
+    flex-shrink: 0;
+    list-style: none;
+}
+
+.list li {
+    display: flex;
+    align-items: center;
+    padding: 0.7rem 0;
+    font-size: clamp(1.35rem, 3vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* A text cursor between items, echoing the streaming answers below */
+.list li::after {
+    content: '';
+    width: 0.14em;
+    height: 0.8em;
+    margin: 0 0.75em;
+    background: currentColor;
+}

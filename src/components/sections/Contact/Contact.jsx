@@ -1,13 +1,26 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Icon } from '../../atoms'
 import { SocialLinks, ContactMethod } from '../../molecules'
 import { ContactForm } from '../../organisms'
+import { EMAIL } from '../../../constants'
+import useScrollFrame from '../../../hooks/useScrollFrame'
 import styles from './Contact.module.css'
-
-const EMAIL = 'suhaib0900@gmail.com'
 
 const Contact = () => {
     const [copied, setCopied] = useState(false)
+    const sheetRef = useRef(null)
+
+    // The sheet starts as a rounded card and opens to the full page width.
+    useScrollFrame(
+        (vh) => {
+            const sheet = sheetRef.current
+            const { top, bottom } = sheet.getBoundingClientRect()
+            if (top > vh * 1.2 || bottom < 0) return
+            const open = Math.min(1, Math.max(0, (vh - top) / (vh * 0.75)))
+            sheet.style.setProperty('--closed', (1 - open).toFixed(4))
+        },
+        { cleanup: () => sheetRef.current?.style.removeProperty('--closed') }
+    )
 
     const copyEmail = async () => {
         try {
@@ -21,8 +34,8 @@ const Contact = () => {
 
     return (
         <section className={styles.contact} id="contact">
-            <div className={styles.container}>
-                <div className={`${styles.hero} fade-in`}>
+            <div className={styles.sheet} ref={sheetRef}>
+                <div className={`${styles.container} fade-in`}>
                     <div className={styles.eyebrow}>
                         <span className={styles.index}>05</span>
                         <span>Contact</span>
@@ -49,7 +62,9 @@ const Contact = () => {
                         </button>
                     </div>
                 </div>
+            </div>
 
+            <div className={styles.container}>
                 <div className={styles.content}>
                     <div className={`${styles.info} fade-in`}>
                         <p className={styles.infoDescription}>

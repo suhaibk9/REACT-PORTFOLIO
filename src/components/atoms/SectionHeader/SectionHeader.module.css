@@ -26,10 +26,10 @@
 
 .title {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 5.2vw, 3.4rem);
+    font-size: clamp(2.4rem, 7vw, 5.25rem);
     font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.035em;
+    line-height: 1;
+    letter-spacing: -0.05em;
     color: var(--text-primary);
     max-width: 18ch;
 }
@@ -37,6 +37,30 @@
 .title :global(.serif) {
     color: var(--accent-ink);
     font-size: 1.08em;
+}
+
+.word {
+    display: inline-block;
+    overflow: hidden;
+    margin: -0.12em -0.08em -0.2em;
+    padding: 0.12em 0.08em 0.2em;
+    vertical-align: top;
+}
+
+.word > span {
+    display: inline-block;
+    transform: translateY(120%);
+    transition: transform 0.9s calc(0.08s + var(--i) * 0.06s) var(--ease-out);
+}
+
+:global(.visible) .word > span {
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .word > span {
+        transform: none;
+    }
 }
 
 .subtitle {
