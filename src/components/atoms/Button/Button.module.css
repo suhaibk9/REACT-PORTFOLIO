@@ -1,22 +1,31 @@
 .btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    min-height: 48px;
-    padding: 0.9rem 1.85rem;
-    border-radius: 12px;
-    font-size: 1rem;
-    font-weight: 600;
+    gap: 0.6rem;
+    min-height: 50px;
+    padding: 0 1.5rem;
+    border-radius: 999px;
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     text-decoration: none;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
-    border: none;
-    font-family: inherit;
+    border: 1px solid transparent;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+        transform var(--transition-fast),
+        background-color var(--transition-medium),
+        border-color var(--transition-medium),
+        color var(--transition-medium),
+        box-shadow var(--transition-medium);
 }
 
 .btn:active:not(:disabled) {
-    transform: scale(0.98);
+    transform: scale(0.97);
 }
 
 .btn:disabled {
@@ -24,61 +33,75 @@
     cursor: not-allowed;
 }
 
-.icon {
+.icon,
+.trailing {
     display: inline-flex;
     align-items: center;
     justify-content: center;
 }
 
-/* Variants */
-.primary {
-    background: var(--primary-gradient);
-    color: white;
-    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+.trailing {
+    transition: transform var(--transition-medium);
 }
 
-.primary:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(102, 126, 234, 0.5);
+/* Variants */
+.primary {
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: 0 0 0 0 var(--accent-glow);
 }
 
 .secondary {
-    background: var(--glass-bg);
+    background: transparent;
     color: var(--text-primary);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(10px);
-}
-
-.secondary:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: var(--accent-primary);
-    transform: translateY(-2px);
+    border-color: var(--line-strong);
 }
 
 .ghost {
     background: transparent;
     color: var(--text-secondary);
-    padding: 0.5rem 1rem;
-}
-
-.ghost:hover:not(:disabled) {
-    color: var(--text-primary);
-    background: var(--glass-bg);
+    padding: 0 1rem;
 }
 
 /* Sizes */
 .sm {
-    padding: 0.5rem 1rem;
+    min-height: 40px;
+    padding: 0 1rem;
     font-size: 0.875rem;
-    border-radius: 8px;
 }
 
 .md {
-    padding: 1rem 2rem;
-    font-size: 1rem;
+    min-height: 50px;
 }
 
 .lg {
-    padding: 1.25rem 2.5rem;
-    font-size: 1.125rem;
+    min-height: 56px;
+    padding: 0 1.9rem;
+    font-size: 1.05rem;
+}
+
+/* Hover effects only on devices with a real pointer (no sticky hover on touch) */
+@media (hover: hover) and (pointer: fine) {
+    .btn:hover:not(:disabled) .trailing {
+        transform: translate(2px, -2px);
+    }
+
+    .primary:hover:not(:disabled) {
+        box-shadow: 0 10px 40px -8px var(--accent-glow), 0 0 0 4px var(--accent-soft);
+    }
+
+    .secondary:hover:not(:disabled) {
+        background: var(--surface-2);
+        border-color: var(--text-muted);
+    }
+
+    .ghost:hover:not(:disabled) {
+        color: var(--text-primary);
+        background: var(--surface);
+    }
+}
+
+.secondary:active:not(:disabled) {
+    background: var(--surface-2);
+    border-color: var(--text-muted);
 }

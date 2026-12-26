@@ -1,5 +1,5 @@
 .education {
-    padding: 6rem 2rem;
+    padding: clamp(2.5rem, 5vw, 4rem) var(--gutter);
     position: relative;
 }
 
@@ -8,101 +8,101 @@
     margin: 0 auto;
 }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
+.list {
+    list-style: none;
+    border-top: 1px solid var(--line);
 }
 
-.card {
+.row {
     position: relative;
-    overflow: hidden;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: 20px;
-    padding: 2.25rem 2rem;
-    text-align: center;
-    transition: all 0.4s ease;
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+    border-bottom: 1px solid var(--line);
 }
 
-.topBar {
+/* Accent wipe on hover */
+.row::before {
+    content: '';
     position: absolute;
-    top: 0;
     left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--primary-gradient);
-    opacity: 0.75;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(102, 126, 234, 0.3);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-}
-
-.icon {
-    font-size: 3rem;
-    margin-bottom: 0.75rem;
+    bottom: -1px;
+    height: 1px;
+    width: 100%;
+    background: var(--accent-ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-out);
 }
 
 .period {
-    display: inline-block;
-    font-size: 0.8rem;
-    font-weight: 500;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
     color: var(--text-muted);
-    background: rgba(102, 126, 234, 0.08);
-    border: 1px solid var(--glass-border);
-    padding: 0.2rem 0.75rem;
-    border-radius: 999px;
-    margin-bottom: 0.85rem;
+    letter-spacing: 0.02em;
 }
 
 .degree {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+    font-weight: 550;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
     color: var(--text-primary);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.35rem;
 }
 
 .school {
-    color: var(--accent-primary);
-    font-weight: 500;
-    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
 }
 
-.field {
-    color: var(--text-secondary);
-    margin-bottom: 1rem;
+.sep {
+    margin: 0 0.5rem;
+    color: var(--line-strong);
+}
+
+.location {
+    color: var(--text-muted);
 }
 
 .achievement {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(251, 191, 36, 0.08) 100%);
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #fbbf24;
+    gap: 0.45rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    color: var(--accent-ink);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
 }
 
-[data-theme="light"] .achievement {
-    color: #b45309;
-    background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(251, 191, 36, 0.08) 100%);
+.star {
+    font-size: 0.85rem;
 }
 
-@media (max-width: 768px) {
-    .grid {
+@media (max-width: 760px) {
+    .row {
         grid-template-columns: 1fr;
+        gap: 0.6rem;
+        align-items: start;
+    }
+
+    .achievement {
+        justify-self: start;
+        white-space: normal;
+        margin-top: 0.4rem;
     }
 }
 
-@media (max-width: 640px) {
-    .education {
-        padding: 4rem 1rem;
+/* Hover effects only on devices with a real pointer (no sticky hover on touch) */
+@media (hover: hover) and (pointer: fine) {
+    .row:hover::before {
+        transform: scaleX(1);
     }
 }

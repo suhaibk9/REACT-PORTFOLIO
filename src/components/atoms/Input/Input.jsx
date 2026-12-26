@@ -13,7 +13,7 @@ const Input = forwardRef(({
 
     return (
         <div className={`${styles.formGroup} ${className}`}>
-            {label && <label className={styles.label}>{label}</label>}
+            {label && <label className={styles.label} htmlFor={props.id}>{label}</label>}
             <Component
                 ref={ref}
                 type={isTextarea ? undefined : type}

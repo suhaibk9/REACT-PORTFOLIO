@@ -1,3 +1,4 @@
+import Icon from '../../atoms/Icon'
 import styles from './ContactMethod.module.css'
 
 const ContactMethod = ({
@@ -9,15 +10,25 @@ const ContactMethod = ({
     ...props
 }) => {
     const Component = href ? 'a' : 'div'
-    const linkProps = href ? { href, target: href.startsWith('http') ? '_blank' : undefined, rel: href.startsWith('http') ? 'noopener noreferrer' : undefined } : {}
+    const isExternal = href?.startsWith('http')
+    const linkProps = href
+        ? { href, target: isExternal ? '_blank' : undefined, rel: isExternal ? 'noopener noreferrer' : undefined }
+        : {}
 
     return (
-        <Component className={`${styles.method} ${className}`} {...linkProps} {...props}>
-            <div className={styles.icon}>{icon}</div>
-            <div className={styles.details}>
+        <Component className={`${styles.method} ${href ? styles.linked : ''} ${className}`} {...linkProps} {...props}>
+            <span className={styles.icon}>
+                <Icon name={icon} size={18} />
+            </span>
+            <span className={styles.details}>
                 <span className={styles.label}>{label}</span>
                 <span className={styles.value}>{value}</span>
-            </div>
+            </span>
+            {href && (
+                <span className={styles.arrow} aria-hidden="true">
+                    <Icon name="arrowUpRight" size={16} />
+                </span>
+            )}
         </Component>
     )
 }

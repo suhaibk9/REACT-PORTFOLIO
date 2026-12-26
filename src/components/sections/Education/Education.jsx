@@ -3,20 +3,18 @@ import styles from './Education.module.css'
 
 const educationData = [
     {
-        icon: "🏛️",
-        degree: "Master of Science (MSc)",
-        school: "University of Liverpool",
-        field: "Advanced Computer Science",
-        period: "Sep 2023 – Sep 2024",
-        achievement: "First Class Honours (Distinction)"
+        degree: 'MSc, Advanced Computer Science',
+        school: 'University of Liverpool',
+        location: 'Liverpool, UK',
+        period: '2023 — 2024',
+        achievement: 'First Class Honours (Distinction)',
     },
     {
-        icon: "🎓",
-        degree: "Bachelor of Engineering (BE)",
-        school: "Visvesvaraya Technological University",
-        field: "Computer Science and Engineering",
-        period: "Aug 2016 – Sep 2020"
-    }
+        degree: 'BE, Computer Science & Engineering',
+        school: 'Visvesvaraya Technological University',
+        location: 'Karnataka, India',
+        period: '2016 — 2020',
+    },
 ]
 
 const Education = () => {
@@ -24,28 +22,33 @@ const Education = () => {
         <section className={styles.education} id="education">
             <div className={styles.container}>
                 <SectionHeader
-                    badge="🎓 Education"
-                    title="Academic Background"
-                    subtitle="A strong foundation in computer science and continuous learning"
+                    index="04"
+                    label="Education"
+                    title="The"
+                    accent="groundwork."
                 />
 
-                <div className={styles.grid}>
-                    {educationData.map((edu, index) => (
-                        <div className={`${styles.card} fade-in`} key={index}>
-                            <div className={styles.topBar} aria-hidden="true" />
-                            <div className={styles.icon}>{edu.icon}</div>
+                <ol className={styles.list}>
+                    {educationData.map((edu) => (
+                        <li className={`${styles.row} fade-in`} key={edu.school}>
                             <span className={styles.period}>{edu.period}</span>
-                            <h3 className={styles.degree}>{edu.degree}</h3>
-                            <p className={styles.school}>{edu.school}</p>
-                            <p className={styles.field}>{edu.field}</p>
+                            <div className={styles.main}>
+                                <h3 className={styles.degree}>{edu.degree}</h3>
+                                <p className={styles.school}>
+                                    {edu.school}
+                                    <span className={styles.sep}>/</span>
+                                    <span className={styles.location}>{edu.location}</span>
+                                </p>
+                            </div>
                             {edu.achievement && (
                                 <span className={styles.achievement}>
-                                    <span>🏆</span> {edu.achievement}
+                                    <span className={styles.star} aria-hidden="true">★</span>
+                                    {edu.achievement}
                                 </span>
                             )}
-                        </div>
+                        </li>
                     ))}
-                </div>
+                </ol>
             </div>
         </section>
     )

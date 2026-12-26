@@ -5,7 +5,8 @@ import styles from './Experience.module.css'
 const experiences = [
     {
         company: 'Fletchers Solicitors',
-        location: '📍 Manchester, United Kingdom',
+        location: 'Manchester, UK · Legal tech',
+        current: true,
         positions: [
             {
                 role: 'AI Frontend Developer',
@@ -46,7 +47,7 @@ const experiences = [
     },
     {
         company: 'Collins Aerospace',
-        location: '📍 Bengaluru, India',
+        location: 'Bengaluru, India · Aerospace',
         positions: [
             {
                 role: 'Associate Software Developer',
@@ -118,14 +119,16 @@ const Experience = () => {
         <section className={styles.experience} id="experience">
             <div className={styles.container}>
                 <SectionHeader
-                    badge="💼 Experience"
-                    title="Professional Journey"
-                    subtitle="Building impactful products across enterprise and startup environments"
+                    index="02"
+                    label="Experience"
+                    title="Where I've been"
+                    accent="shipping."
+                    subtitle="From enterprise aerospace dashboards to agentic AI interfaces in legal tech."
                 />
 
                 <div className={styles.list}>
                     {experiences.map((exp, index) => (
-                        <ExperienceCard key={index} {...exp} />
+                        <ExperienceCard key={index} index={`0${index + 1}`} {...exp} />
                     ))}
                 </div>
             </div>

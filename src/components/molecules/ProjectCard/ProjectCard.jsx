@@ -1,10 +1,10 @@
 import Icon from '../../atoms/Icon'
-import Tag from '../../atoms/Tag'
 import styles from './ProjectCard.module.css'
 
 const ProjectCard = ({
-    icon,
+    index,
     title,
+    tagline,
     description,
     tech = [],
     github,
@@ -14,30 +14,53 @@ const ProjectCard = ({
     className = '',
     ...props
 }) => {
+    // Spotlight that follows the cursor (no-op on touch devices)
+    const handleMove = (e) => {
+        if (e.pointerType !== 'mouse') return
+        const rect = e.currentTarget.getBoundingClientRect()
+        e.currentTarget.style.setProperty('--x', `${e.clientX - rect.left}px`)
+        e.currentTarget.style.setProperty('--y', `${e.clientY - rect.top}px`)
+    }
+
+    const primaryHref = live || github
+
     return (
-        <div
+        <article
             className={`${styles.card} ${featured ? styles.featured : ''} fade-in ${className}`}
+            onPointerMove={handleMove}
             {...props}
         >
-            <div className={styles.image}>
-                <span>{icon}</span>
+            <div className={styles.top}>
+                <span className={styles.index}>{index}</span>
+                {featured ? (
+                    <span className={styles.featuredBadge}>Featured</span>
+                ) : (
+                    badge && <span className={styles.metaBadge}>{badge}</span>
+                )}
+                <a
+                    href={primaryHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.arrow}
+                    aria-label={`Open ${title}`}
+                >
+                    <Icon name="arrowUpRight" size={18} />
+                </a>
             </div>
+
             <div className={styles.body}>
-                <div className={styles.titleRow}>
-                    <h3 className={styles.title}>{title}</h3>
-                    {featured && (
-                        <span className={styles.featuredBadge}>⭐ Featured</span>
-                    )}
-                    {!featured && badge && (
-                        <span className={styles.metaBadge}>{badge}</span>
-                    )}
-                </div>
+                <h3 className={styles.title}>{title}</h3>
+                {tagline && <p className={styles.tagline}>{tagline}</p>}
                 <p className={styles.description}>{description}</p>
-                <div className={styles.tech}>
-                    {tech.map((item, index) => (
-                        <Tag key={index} variant="tech">{item}</Tag>
+            </div>
+
+            <div className={styles.footer}>
+                <ul className={styles.tech} aria-label="Tech used">
+                    {tech.map((item) => (
+                        <li key={item}>{item}</li>
                     ))}
-                </div>
+                </ul>
+
                 <div className={styles.links}>
                     <a
                         href={github}
@@ -45,8 +68,8 @@ const ProjectCard = ({
                         rel="noopener noreferrer"
                         className={styles.link}
                     >
-                        <Icon name="github" size={18} />
-                        GitHub
+                        <Icon name="github" size={16} />
+                        Code
                     </a>
                     {live && (
                         <a
@@ -55,13 +78,13 @@ const ProjectCard = ({
                             rel="noopener noreferrer"
                             className={`${styles.link} ${styles.linkLive}`}
                         >
-                            <Icon name="externalLink" size={18} />
-                            Live Demo
+                            Live demo
+                            <Icon name="arrowUpRight" size={16} />
                         </a>
                     )}
                 </div>
             </div>
-        </div>
+        </article>
     )
 }
 

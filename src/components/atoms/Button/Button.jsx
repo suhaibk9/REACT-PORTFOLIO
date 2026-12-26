@@ -1,3 +1,4 @@
+import Icon from '../Icon'
 import styles from './Button.module.css'
 
 const Button = ({
@@ -5,26 +6,40 @@ const Button = ({
     variant = 'primary',
     size = 'md',
     icon,
+    trailingIcon,
     href,
     className = '',
     ...props
 }) => {
     const classes = `${styles.btn} ${styles[variant]} ${styles[size]} ${className}`
 
-    // Render as anchor if href is provided
+    const content = (
+        <>
+            {icon && (
+                <span className={styles.icon}>
+                    {typeof icon === 'string' ? <Icon name={icon} size={18} /> : icon}
+                </span>
+            )}
+            <span className={styles.label}>{children}</span>
+            {trailingIcon && (
+                <span className={styles.trailing}>
+                    <Icon name={trailingIcon} size={18} />
+                </span>
+            )}
+        </>
+    )
+
     if (href) {
         return (
             <a href={href} className={classes} {...props}>
-                {icon && <span className={styles.icon}>{icon}</span>}
-                {children}
+                {content}
             </a>
         )
     }
 
     return (
         <button className={classes} {...props}>
-            {icon && <span className={styles.icon}>{icon}</span>}
-            {children}
+            {content}
         </button>
     )
 }

@@ -2,52 +2,72 @@
     display: flex;
     align-items: center;
     gap: 1rem;
-    min-height: 60px;
-    padding: 1rem 1.25rem;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: 14px;
+    min-height: 64px;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
     text-decoration: none;
     color: inherit;
-    transition: all 0.3s ease;
-}
-
-.method:hover {
-    border-color: var(--accent-primary);
-    transform: translateX(5px);
-}
-
-.method:active {
-    transform: scale(0.98);
-    border-color: var(--accent-primary);
 }
 
 .icon {
-    font-size: 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
     flex-shrink: 0;
-    background: rgba(102, 126, 234, 0.1);
-    border-radius: 12px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    color: var(--text-secondary);
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .details {
     display: flex;
     flex-direction: column;
     min-width: 0;
+    flex: 1;
 }
 
 .label {
-    font-size: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     color: var(--text-muted);
-    margin-bottom: 0.25rem;
 }
 
 .value {
     color: var(--text-primary);
     font-weight: 500;
     overflow-wrap: anywhere;
+}
+
+.arrow {
+    color: var(--text-muted);
+    transition: transform var(--transition-medium), color var(--transition-fast);
+}
+
+/* Hover effects only on devices with a real pointer (no sticky hover on touch) */
+@media (hover: hover) and (pointer: fine) {
+    .linked:hover .icon {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--on-accent);
+    }
+
+    .linked:hover .arrow {
+        color: var(--accent-ink);
+        transform: translate(3px, -3px);
+    }
+}
+
+/* Tap feedback (all devices) */
+.linked:active .icon {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+}
+
+.linked:active .value {
+    color: var(--accent-ink);
 }

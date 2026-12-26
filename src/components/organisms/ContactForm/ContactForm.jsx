@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, Input } from '../../atoms'
+import { Button, Input, Icon } from '../../atoms'
 import styles from './ContactForm.module.css'
 
 const ContactForm = ({ className = '', ...props }) => {
@@ -50,8 +50,8 @@ const ContactForm = ({ className = '', ...props }) => {
     if (status.submitted) {
         return (
             <div className={`${styles.success} ${className}`} {...props}>
-                <div className={styles.successIcon}>✅</div>
-                <h3 className={styles.successTitle}>Message Sent!</h3>
+                <div className={styles.successIcon}><Icon name="check" size={28} /></div>
+                <h3 className={styles.successTitle}>Message sent.</h3>
                 <p className={styles.successMessage}>
                     Thanks for reaching out! I'll get back to you as soon as possible.
                 </p>
@@ -59,7 +59,7 @@ const ContactForm = ({ className = '', ...props }) => {
                     variant="secondary"
                     onClick={() => setStatus({ submitting: false, submitted: false, error: null })}
                 >
-                    Send Another Message
+                    Send another
                 </Button>
             </div>
         )
@@ -67,30 +67,38 @@ const ContactForm = ({ className = '', ...props }) => {
 
     return (
         <form className={`${styles.form} ${className}`} onSubmit={handleSubmit} {...props}>
-            <Input
-                id="name"
-                label="Your Name"
-                placeholder="John Doe"
-                required
-                value={formData.name}
-                onChange={handleChange}
-                disabled={status.submitting}
-            />
-            <Input
-                id="email"
-                type="email"
-                label="Your Email"
-                placeholder="john@example.com"
-                required
-                value={formData.email}
-                onChange={handleChange}
-                disabled={status.submitting}
-            />
+            <div className={styles.formHeader}>
+                <span><strong>New message</strong></span>
+                <span>→ inbox</span>
+            </div>
+            <div className={styles.row}>
+                <Input
+                    id="name"
+                    label="Name"
+                    placeholder="Jane Doe"
+                    autoComplete="name"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    disabled={status.submitting}
+                />
+                <Input
+                    id="email"
+                    type="email"
+                    label="Email"
+                    placeholder="jane@company.com"
+                    autoComplete="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    disabled={status.submitting}
+                />
+            </div>
             <Input
                 id="message"
                 type="textarea"
-                label="Your Message"
-                placeholder="Tell me about your project..."
+                label="Message"
+                placeholder="Tell me about the role, project or idea…"
                 required
                 value={formData.message}
                 onChange={handleChange}
@@ -99,7 +107,7 @@ const ContactForm = ({ className = '', ...props }) => {
 
             {status.error && (
                 <div className={styles.error}>
-                    <span>⚠️</span> {status.error}
+                    <Icon name="x" size={16} /> {status.error}
                 </div>
             )}
 
@@ -107,15 +115,15 @@ const ContactForm = ({ className = '', ...props }) => {
                 type="submit"
                 variant="primary"
                 disabled={status.submitting}
-                icon={status.submitting ? null : '✉️'}
+                trailingIcon={status.submitting ? null : 'send'}
                 className={styles.submit}
             >
                 {status.submitting ? (
                     <>
-                        <span className={styles.spinner}></span> Sending...
+                        <span className={styles.spinner}></span>Sending…
                     </>
                 ) : (
-                    'Send Message'
+                    'Send message'
                 )}
             </Button>
         </form>

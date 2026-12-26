@@ -1,53 +1,39 @@
 .tag {
-    display: inline-block;
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    transition: all 0.2s ease;
-}
-
-/* Variants */
-.default {
-    background: rgba(102, 126, 234, 0.1);
-    border: 1px solid rgba(102, 126, 234, 0.3);
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.65rem;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    border: 1px solid var(--line);
+    background: transparent;
     color: var(--text-secondary);
-}
-
-.default:hover {
-    background: rgba(102, 126, 234, 0.2);
-    border-color: var(--accent-primary);
-    color: var(--text-primary);
+    transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .skill {
-    background: rgba(102, 126, 234, 0.1);
-    border: 1px solid rgba(102, 126, 234, 0.3);
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-}
-
-.skill:hover {
-    background: rgba(102, 126, 234, 0.2);
-    border-color: var(--accent-primary);
-    color: var(--text-primary);
+    font-size: 0.78rem;
+    padding: 0.35rem 0.7rem;
+    background: var(--surface-2);
 }
 
 .tech {
-    background: rgba(102, 126, 234, 0.1);
-    border: 1px solid rgba(102, 126, 234, 0.3);
-    padding: 0.35rem 0.75rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    color: var(--accent-primary);
+    color: var(--text-muted);
 }
 
 .position {
-    background: rgba(102, 126, 234, 0.1);
-    border: 1px solid var(--glass-border);
-    padding: 0.35rem 0.75rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    color: var(--text-secondary);
+    color: var(--text-muted);
+}
+
+/* Hover effects only on devices with a real pointer (no sticky hover on touch) */
+@media (hover: hover) and (pointer: fine) {
+    .default:hover,
+    .skill:hover {
+        border-color: var(--accent-line);
+        color: var(--text-primary);
+        background: var(--accent-soft);
+    }
 }

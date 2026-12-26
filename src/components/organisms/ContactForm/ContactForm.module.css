@@ -1,75 +1,106 @@
 .form {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: 20px;
-    padding: 2rem;
+    gap: 1.15rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.formHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed var(--line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.formHeader strong {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
 }
 
 .submit {
     width: 100%;
-    margin-top: 0.5rem;
+    margin-top: 0.25rem;
 }
 
 .error {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    background: rgba(239, 68, 68, 0.1);
+    background: rgba(239, 68, 68, 0.08);
     border: 1px solid rgba(239, 68, 68, 0.3);
     color: var(--error-color);
-    padding: 1rem;
-    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
     font-size: 0.9rem;
 }
 
 .spinner {
-    width: 18px;
-    height: 18px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-top-color: white;
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(10, 10, 11, 0.25);
+    border-top-color: var(--on-accent);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
+    vertical-align: -3px;
+    margin-right: 0.4rem;
 }
 
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-/* Success Card - replaces form after submission */
+/* Success state */
 .success {
     text-align: center;
-    padding: 3rem 2rem;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: 20px;
+    padding: clamp(2.5rem, 5vw, 3.5rem) 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius-lg);
 }
 
 .successIcon {
-    font-size: 4rem;
-    margin-bottom: 1.5rem;
+    display: inline-grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    margin-bottom: 1.25rem;
 }
 
 .successTitle {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--accent-primary);
-    margin-bottom: 0.75rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
 }
 
 .successMessage {
-    color: var(--text-secondary);
+    color: var(--text-muted);
     margin-bottom: 1.5rem;
     line-height: 1.6;
 }
 
-@media (max-width: 640px) {
-    .form {
-        padding: 1.5rem;
+@media (max-width: 520px) {
+    .row {
+        grid-template-columns: 1fr;
     }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }

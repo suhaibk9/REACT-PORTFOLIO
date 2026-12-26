@@ -1,65 +1,94 @@
-/* Design System Tokens */
+/* Design System Tokens
+   Direction: editorial / engineering — near-black canvas, one sharp accent,
+   mono labels, serif italic for emphasis. */
 
 :root {
-    /* Primary Gradient */
-    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    /* Canvas & surfaces — dark (default) */
+    --bg-primary: #0a0a0b;
+    --bg-secondary: #111113;
+    --surface: #131315;
+    --surface-2: #19191c;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.16);
 
-    /* Colors - Light Theme Defaults */
-    --bg-primary: #0a0a0f;
-    --bg-secondary: #12121a;
-    --text-primary: #ffffff;
-    --text-secondary: rgba(255, 255, 255, 0.7);
-    --text-muted: rgba(255, 255, 255, 0.5);
+    /* Text */
+    --text-primary: #f2f2f0;
+    --text-secondary: #c2c2c6;
+    --text-muted: #8f8f96;
 
-    /* Accent Colors */
-    --accent-primary: #667eea;
-    --accent-secondary: #764ba2;
+    /* Accent — electric lime */
+    --accent: #d4ff3f;
+    --accent-ink: #d4ff3f;           /* accent used as text on canvas */
+    --on-accent: #0a0a0b;            /* text on accent fill */
+    --accent-soft: rgba(212, 255, 63, 0.1);
+    --accent-line: rgba(212, 255, 63, 0.35);
+    --accent-glow: rgba(212, 255, 63, 0.16);
 
-    /* Glass Effect */
-    --glass-bg: rgba(255, 255, 255, 0.05);
-    --glass-border: rgba(255, 255, 255, 0.1);
+    /* Legacy aliases (kept so any older selectors still resolve) */
+    --accent-primary: var(--accent-ink);
+    --accent-secondary: var(--accent-ink);
+    --primary-gradient: linear-gradient(135deg, var(--accent) 0%, var(--accent) 100%);
+    --glass-bg: var(--surface);
+    --glass-border: var(--line);
 
-    /* Container */
-    --container-max: 1200px;
+    /* Layout */
+    --container-max: 1180px;
+    --gutter: clamp(1rem, 4vw, 2rem);
+    --radius-sm: 8px;
+    --radius: 14px;
+    --radius-lg: 20px;
 
     /* Typography */
-    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-display: 'Outfit', 'Inter', sans-serif;
+    --font-primary: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
 
-    /* Transitions */
-    --transition-fast: 0.2s ease;
-    --transition-medium: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Motion */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-fast: 0.2s var(--ease-out);
+    --transition-medium: 0.35s var(--ease-out);
+    --transition-slow: 0.7s var(--ease-out);
 
-    /* Mouse Glow Color - Dark Theme */
-    --mouse-glow-color: rgba(102, 126, 234, 0.35);
+    --mouse-glow-color: rgba(212, 255, 63, 0.07);
 
-    /* Status & Semantic Colors - Dark Theme */
-    --status-bg: rgba(74, 222, 128, 0.1);
-    --status-border: rgba(74, 222, 128, 0.3);
+    /* Status & semantic */
+    --status-bg: rgba(74, 222, 128, 0.08);
+    --status-border: rgba(74, 222, 128, 0.28);
     --status-color: #4ade80;
     --status-dot: #4ade80;
     --error-color: #f87171;
+
+    color-scheme: dark;
 }
 
-/* Light Theme Override */
+/* Light theme — warm paper */
 [data-theme="light"] {
-    --bg-primary: #f8fafc;
-    --bg-secondary: #f1f5f9;
-    --text-primary: #1e293b;
-    --text-secondary: rgba(30, 41, 59, 0.8);
-    --text-muted: rgba(30, 41, 59, 0.6);
-    --glass-bg: rgba(255, 255, 255, 0.8);
-    --glass-border: rgba(0, 0, 0, 0.1);
+    --bg-primary: #f3f2ec;
+    --bg-secondary: #eceae2;
+    --surface: #fbfaf6;
+    --surface-2: #ffffff;
+    --line: rgba(17, 17, 17, 0.12);
+    --line-strong: rgba(17, 17, 17, 0.24);
 
-    /* Mouse Glow Color - Light Theme */
-    --mouse-glow-color: rgba(102, 126, 234, 0.22);
+    --text-primary: #0d0d0d;
+    --text-secondary: #2b2b2e;
+    --text-muted: #56565b;
 
-    /* Status & Semantic Colors - Light Theme */
-    --status-bg: rgba(21, 128, 61, 0.1);
+    --accent: #d4ff3f;
+    --accent-ink: #3b5600;
+    --on-accent: #0a0a0b;
+    --accent-soft: rgba(110, 150, 0, 0.1);
+    --accent-line: rgba(74, 107, 0, 0.35);
+    --accent-glow: rgba(160, 210, 0, 0.18);
+
+    --mouse-glow-color: rgba(140, 190, 0, 0.08);
+
+    --status-bg: rgba(21, 128, 61, 0.08);
     --status-border: rgba(21, 128, 61, 0.28);
     --status-color: #15803d;
     --status-dot: #16a34a;
     --error-color: #dc2626;
+
+    color-scheme: light;
 }

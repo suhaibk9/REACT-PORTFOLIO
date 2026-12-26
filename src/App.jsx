@@ -23,7 +23,7 @@ function App() {
           }
         })
       },
-      { threshold: 0.1 }
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
     )
 
     document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el))
@@ -82,19 +82,20 @@ function App() {
       {/* Animated Background */}
       <div className="animated-bg">
         <div className="bg-grid"></div>
-        <div className="orb orb-1"></div>
-        <div className="orb orb-2"></div>
-        <div className="orb orb-3"></div>
+        <div className="bg-glow"></div>
+        <div className="bg-noise"></div>
         <div className="mouse-glow"></div>
       </div>
 
       <Navbar />
+      <main>
       <Hero />
       <About />
       <Experience />
       <Projects />
       <Education />
       <Contact />
+      </main>
       <Footer />
     </ThemeProvider>
   )

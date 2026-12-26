@@ -4,8 +4,8 @@ import styles from "./Projects.module.css";
 
 const projects = [
   {
-    icon: "🚆",
     title: "TrainRadar",
+    tagline: "Live UK rail, plotted in real time.",
     featured: true,
     description:
       "A real-time train tracking application inspired by FlightRadar. Track all trains passing through any UK station for the current day, view platform numbers, complete train trajectories plotted on interactive OpenStreetMap, real-time arrival/departure times, delays, and cancellation status.",
@@ -21,7 +21,6 @@ const projects = [
     live: "https://realtim-trains-frontend.vercel.app",
   },
   {
-    icon: "🎬",
     title: "NetflixGPT",
     description:
       "A Netflix clone using TMDB API and Firebase authentication with OpenAI GPT-3.5 integration for intelligent movie recommendations. Built with React, Tailwind CSS, and React Router DOM.",
@@ -30,7 +29,6 @@ const projects = [
     live: "https://netflixgpt-react-front.vercel.app",
   },
   {
-    icon: "🍔",
     title: "FoodApp",
     description:
       "A food ordering web app with real-time cart management and Stripe checkout. Browse restaurants, manage your basket, and pay securely.",
@@ -39,7 +37,6 @@ const projects = [
     live: "https://foodapp-react-peach.vercel.app",
   },
   {
-    icon: "📖",
     title: "Book Nest",
     description:
       "A Goodreads-style book tracker where you can browse titles, organise reading lists with default or custom shelves, and manage your library on any device.",
@@ -48,7 +45,6 @@ const projects = [
     live: "https://good-reads-fe.vercel.app",
   },
   {
-    icon: "📚",
     title: "AlgoQuest",
     badge: "Microservices",
     description:
@@ -64,14 +60,20 @@ const Projects = () => {
     <section className={styles.projects} id="projects">
       <div className={styles.container}>
         <SectionHeader
-          badge="🚀 Projects"
-          title="Featured Work"
-          subtitle="Side projects that showcase my passion for building and learning"
+          index="03"
+          label="Projects"
+          title="Things I've built"
+          accent="for fun."
+          subtitle="Side projects where I get to play with new ideas end-to-end."
         />
 
         <div className={styles.grid}>
           {projects.map((project, index) => (
-            <ProjectCard key={index} {...project} />
+            <ProjectCard
+              key={project.title}
+              index={String(index + 1).padStart(2, "0")}
+              {...project}
+            />
           ))}
         </div>
       </div>

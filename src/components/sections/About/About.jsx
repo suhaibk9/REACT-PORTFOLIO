@@ -41,48 +41,50 @@ const About = () => {
         <section className={styles.about} id="about">
             <div className={styles.container}>
                 <SectionHeader
-                    badge="✨ About Me"
-                    title="Building Fast, Reliable Web & AI Products"
-                    subtitle="Frontend engineer focused on React, TypeScript, and interfaces that stay smooth at scale."
+                    index="01"
+                    label="About"
+                    title="Engineering interfaces that"
+                    accent="feel instant."
                 />
 
                 <div className={styles.grid}>
                     <div className={`${styles.content} fade-in`}>
-                        <p>
-                            I'm a <strong>Senior Frontend Developer</strong> with over 4 years of
-                            experience shipping production web apps across aerospace systems and legal
-                            tech. I also hold an{' '}
-                            <strong>MSc in Advanced Computer Science from the University of Liverpool</strong>,
-                            graduating with <strong>First Class Honours (Distinction)</strong>.
+                        <p className={styles.lead}>
+                            I'm a Senior Frontend Developer with 4+ years shipping production web
+                            apps across <em>aerospace</em> and <em>legal tech</em>.
                         </p>
                         <p>
-                            At <strong>Fletchers Solicitors</strong>, I work as an{' '}
-                            <strong>AI Frontend Developer</strong> and own the frontend side from
-                            scratch in React and TypeScript. A big part of that has been building{' '}
+                            At <strong>Fletchers Solicitors</strong> I'm the AI Frontend Developer and
+                            own the frontend end-to-end in React and TypeScript. The big one has been{' '}
                             <strong>"Fletch"</strong>, an internal agentic AI chatbot with a custom
                             Pub/Sub cache that handles fast LLM token streams over SSE and renders JSON
                             tool calls as live React components without locking up the UI.
                         </p>
                         <p>
                             I've also built virtualised PDF viewers for <strong>50,000+ page</strong>{' '}
-                            documents, drag-and-drop workflows with DNDKit, cross-tab session sync using
-                            Redux Toolkit and RTK Query, and fault-tolerant direct uploads to{' '}
-                            <strong>Azure Blob Storage</strong>.
+                            documents, drag-and-drop workflows with DNDKit, cross-tab session sync with
+                            Redux Toolkit &amp; RTK Query, and fault-tolerant direct uploads to{' '}
+                            <strong>Azure Blob Storage</strong>. I hold an{' '}
+                            <strong>MSc in Advanced Computer Science</strong> from the University of
+                            Liverpool with First Class Honours.
                         </p>
                     </div>
 
                     <div className={`${styles.stackCard} fade-in`}>
                         <div className={styles.stackHeader}>
-                            <h3 className={styles.stackTitle}>Tech Stack</h3>
+                            <span className={styles.stackTitle}>Tech stack</span>
                         </div>
 
                         <div className={styles.groups}>
-                            {skillsData.map((category) => (
+                            {skillsData.map((category, i) => (
                                 <div className={styles.group} key={category.id}>
-                                    <h4 className={styles.groupTitle}>{category.title}</h4>
+                                    <h4 className={styles.groupTitle}>
+                                        <span className={styles.groupIndex}>0{i + 1}</span>
+                                        {category.title}
+                                    </h4>
                                     <div className={styles.skillsList}>
-                                        {category.skills.map((skill, skillIndex) => (
-                                            <Tag key={skillIndex} variant="skill" className={styles.skillTag}>
+                                        {category.skills.map((skill) => (
+                                            <Tag key={skill} variant="skill">
                                                 {skill}
                                             </Tag>
                                         ))}
