@@ -23,11 +23,11 @@ export const PROJECTS = [
     live: "https://realtim-trains-frontend.vercel.app",
   },
   {
-    title: "NetflixGPT",
+    title: "Velvet Row",
     image: netflixGptImage,
     description:
-      "A Netflix clone using TMDB API and Firebase authentication with OpenAI GPT-3.5 integration for movie recommendations. Built with React, Tailwind CSS, and React Router DOM.",
-    tech: ["React", "Tailwind CSS", "React Router DOM", "Firebase", "OpenAI", "TMDB API"],
+      "A movie and TV browsing app using TMDB API and Firebase authentication with DeepSeek integration for AI movie recommendations. Built with React, Tailwind CSS, and React Router DOM.",
+    tech: ["React", "Tailwind CSS", "React Router DOM", "Firebase", "DeepSeek", "TMDB API"],
     github: "https://github.com/suhaibk9/NetflixGPT",
     live: "https://netflixgpt-react-front.vercel.app",
   },
