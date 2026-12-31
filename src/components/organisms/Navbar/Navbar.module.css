@@ -95,6 +95,27 @@
     color: var(--accent-ink);
 }
 
+/* Invisible padding that brings the smaller header links up to a 44px touch
+   area without changing how they look. */
+.logo,
+.resume,
+.cta {
+    position: relative;
+}
+
+.logo::after,
+.links a::after,
+.resume::after,
+.cta::after {
+    content: '';
+    position: absolute;
+    inset: -3px 0;
+}
+
+.logo::after {
+    inset: 0 -3px;
+}
+
 /* Desktop links */
 .links {
     display: flex;
